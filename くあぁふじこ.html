@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="New Worldへの招待状">
+    <meta name="theme-color" content="#2563eb">
+
+    <title>くぁwせdrftgyふじこlp</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: #eef2ff;
+            color: #1e293b;
+            margin: 0;
+            padding: 25px 15px;
+            line-height: 1.7;
+        }
+
+        main {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        h1, h2 {
+            color: #2563eb;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .main-link {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        section {
+            margin-top: 30px;
+            padding: 18px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        section a {
+            color: #2563eb;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+
+
+    <!-- 横型クリックゲーム -->
+<section class="game">
+    <h2>🎮 くぁせふじこクリックゲーム</h2>
+
+    <p>10秒間でどれだけスコアを獲得できるか挑戦！</p>
+
+    <div class="game-screen">
+        <div class="game-info">
+            <span>スコア：<strong id="score">0</strong></span>
+            <span>残り時間：<strong id="time">10</strong>秒</span>
+        </div>
+
+        <button id="clickButton" class="game-button">
+            TAP!
+        </button>
+    </div>
+
+    <p id="gameMessage">スタートを押してゲーム開始！</p>
+
+    <button id="startButton" class="start-button">
+        ゲームスタート
+    </button>
+</section>
+
+<style>
+.game {
+    margin: 20px 0 30px;
+    padding: 18px;
+    background: linear-gradient(135deg, #dbeafe, #ede9fe);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.game-screen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    min-height: 130px;
+}
+
+.game-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 15px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.game-button {
+    flex: 1;
+    min-height: 85px;
+    border: none;
+    border-radius: 15px;
+    background: #2563eb;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.game-button:active {
+    background: #1d4ed8;
+    transform: scale(0.97);
+}
+
+.start-button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #7c3aed;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@media (max-width: 380px) {
+    .game-screen {
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .game-info {
+        font-size: 12px;
+    }
+
+    .game-button {
+        font-size: 23px;
+    }
+}
+</style>
+
+<script>
+(() => {
+    let score = 0;
+    let time = 10;
+    let timer = null;
+    let playing = false;
+
+    const scoreDisplay = document.getElementById("score");
+    const timeDisplay = document.getElementById("time");
+    const gameMessage = document.getElementById("gameMessage");
+    const clickButton = document.getElementById("clickButton");
+    const startButton = document.getElementById("startButton");
+
+    function finishGame() {
+        clearInterval(timer);
+        playing = false;
+        clickButton.disabled = true;
+
+        gameMessage.textContent =
+            "ゲーム終了！最終スコア：" + score + " 点";
+
+        startButton.textContent = "もう一度遊ぶ";
+    }
+
+    function startGame() {
+        clearInterval(timer);
+
+        score = 0;
+        time = 10;
+        playing = true;
+
+        scoreDisplay.textContent = score;
+        timeDisplay.textContent = time;
+        gameMessage.textContent = "連打してスコアを稼ごう！";
+
+        clickButton.disabled = false;
+        startButton.textContent = "プレイ中";
+
+        timer = setInterval(() => {
+            time--;
+            timeDisplay.textContent = time;
+
+            if (time <= 0) {
+                finishGame();
+            }
+        }, 1000);
+    }
+
+    clickButton.addEventListener("click", () => {
+        if (!playing) return;
+
+        score++;
+        scoreDisplay.textContent = score;
+    });
+
+    startButton.addEventListener("click", () => {
+        if (!playing) {
+            startGame();
+        }
+    });
+
+    clickButton.disabled = true;
+})();
+</script>
+
+
+
+
+    <h1>New Worldへの招待状</h1>
+
+
+    <p class="center">
+        <a class="main-link"
+           href="https://nitro-groserin.github.io/NewWorld/"
+           target="_blank"
+           rel="noopener noreferrer">
+            こちらをクリック
+        </a>
+    </p>
+
+    <!-- アプリ情報 -->
+    <section>
+        <h2>アプリ情報</h2>
+        <p>アプリ名：くぁwせdrftgyふじこlp</p>
+        <p>バージョン：1.0.0</p>
+        <p>提供者：タロミュウゾー</p>
+        <p>提供内容：New Worldへのリンクページ</p>
+    </section>
+
+    <!-- 安全・児童保護 -->
+    <section>
+        <h2>安全と児童保護</h2>
+
+        <p>
+            当サービスは、利用者の安全とプライバシーを
+            尊重します。
+        </p>
+
+        <p>
+            児童虐待、児童の性的搾取、脅迫、
+            嫌がらせ、違法行為を目的とする利用を
+            認めません。
+        </p>
+
+        <p>
+            本アプリには、現時点でユーザー投稿、
+            匿名チャット、ユーザー間メッセージ機能は
+            提供していません。
+        </p>
+
+        <p>
+            児童の安全に関する問題や不適切な内容を
+            発見した場合は、運営窓口までご連絡ください。
+        </p>
+
+        <p>
+            児童の安全に関する緊急の問題については、
+            地域の警察や適切な公的機関にも
+            ご相談ください。
+        </p>
+    </section>
+
+    <!-- プライバシー -->
+    <section>
+        <h2>プライバシー保護</h2>
+
+        <p>
+            利用者の個人情報を尊重し、
+            必要のない情報の取得を避けます。
+        </p>
+
+        <p>
+            本ページ自体には、会員登録、
+            決済、位置情報取得の機能はありません。
+        </p>
+
+        <p>
+            外部サイトを開いた場合は、
+            外部サイトの運営者による情報の取り扱いが
+            適用されます。
+        </p>
+
+        <p>
+            詳細は以下をご確認ください。
+        </p>
+
+        <a href="privacy.html">
+            プライバシーポリシー全文
+        </a>
+    </section>
+
+    <!-- データの取り扱い -->
+    <section>
+        <h2>データの取り扱い</h2>
+
+        <p>
+            アプリおよび関連する外部サービスが
+            取り扱う情報については、
+            実際の取得・利用・共有状況に基づき
+            プライバシーポリシーで説明します。
+        </p>
+
+        <p>
+            データの保存期間や削除方法についても
+            同ポリシーに記載します。
+        </p>
+    </section>
+
+    <!-- 利用規約 -->
+    <section>
+        <h2>利用規約</h2>
+
+        <p>
+            利用者は、法令および公序良俗を守り、
+            他者の権利を侵害しないものとします。
+        </p>
+
+        <p>
+            不正アクセス、サービスへの妨害、
+            他者への嫌がらせ、違法行為を禁止します。
+        </p>
+
+        <p>
+            <a href="terms.html">
+                利用規約全文
+            </a>
+        </p>
+    </section>
+
+    <!-- 外部リンク -->
+    <section>
+        <h2>外部サイトについて</h2>
+
+        <p>
+            本アプリからNew Worldの外部サイトへ
+            移動できます。
+        </p>
+
+        <p>
+            外部サイトの内容、サービス、個人情報の
+            取り扱いについては、外部サイトの運営者が
+            責任を負います。
+        </p>
+
+        <p>
+            外部サイトを利用する前に、
+            そのサイトの規約やプライバシーポリシーを
+            ご確認ください。
+        </p>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section>
+        <h2>お問い合わせ・安全上の報告</h2>
+
+        <p>
+            以下の内容についてお問い合わせいただけます。
+        </p>
+
+        <ul>
+            <li>アプリの不具合</li>
+            <li>プライバシーに関する問題</li>
+            <li>児童の安全に関する問題</li>
+            <li>その他のご意見・ご要望</li>
+        </ul>
+
+        <p>
+            <a href="mailto:YOUR_EMAIL@example.com">
+                運営窓口へ連絡する
+            </a>
+        </p>
+    </section>
+
+    <!-- 広告・課金 -->
+    <section>
+        <h2>広告・課金について</h2>
+
+        <p>
+            広告や課金機能を導入する場合は、
+            実際の提供内容とGoogle Playの
+            ポリシーに従って必要な情報を開示します。
+        </p>
+
+        <p>
+            現在の広告・課金の有無は、
+            実際のアプリの仕様に合わせて
+            Google Play Consoleにも申告します。
+        </p>
+    </section>
+
+    <!-- 運営情報 -->
+    <section>
+        <h2>運営情報</h2>
+
+        <p>サービス名：くぁwせdrftgyふじこlp</p>
+        <p>バージョン：1.0.0</p>
+        <p>公式サイト：
+            <a href="https://nitro-groserin.github.io/NewWorld/">
+                New World
+            </a>
+        </p>
+        <p>お問い合わせ：運営窓口</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>くぁwせdrftgyふじこlp</p>
+    <p>New World</p>
+    <p>© New World</p>
+    <p>安全で適切なサービス運営を目指します。</p>
+</footer>
+
+</body>
+</html>
